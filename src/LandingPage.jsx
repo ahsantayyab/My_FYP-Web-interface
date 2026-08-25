@@ -4,6 +4,7 @@ import historyPageImg from './Images/history_page.png'
 import historyPage2Img from './Images/history_page_2.png'
 import trajectoryVideo from './Images/trajectory_video.mov'
 import demoVideo from './Images/video_1.mov'
+import thesisPdf from './Images/document.pdf'
 
 const FRONTEND_REPO = 'https://github.com/ahsantayyab/Vechile_Reidentification_FYP_Frontend'
 const BACKEND_REPO = 'https://github.com/ahsantayyab/Vechile_Reidentification_FYP_Backend'
@@ -75,8 +76,7 @@ export default function LandingPage() {
             <a href="#method">Method</a>
             <a href="#team">Team</a>
           </div>
-          {/* [LINK:PDF] */}
-          <a className="nav-cta" href="#" target="_blank" rel="noopener noreferrer">
+          <a className="nav-cta" href={thesisPdf} target="_blank" rel="noopener noreferrer">
             Read Thesis ↗
           </a>
         </div>
