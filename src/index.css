@@ -128,11 +128,28 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spac
 .btn{
   font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;
   text-decoration:none;padding:12px 20px;border-radius:7px;transition:all .2s;display:inline-flex;gap:8px;align-items:center;
+  border:none;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;
 }
 .btn-primary{background:var(--ink);color:#fff;}
 .btn-primary:hover{background:var(--accent);transform:translateY(-1px);}
 .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);}
 .btn-ghost:hover{border-color:var(--ink);}
+
+/* ---------- Video modal (Live Demo) ---------- */
+.video-modal-overlay{
+  position:fixed;inset:0;background:rgba(14,22,34,.86);z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.video-modal{position:relative;width:100%;max-width:960px;}
+.video-modal video{
+  width:100%;max-height:82vh;display:block;border-radius:12px;background:#000;
+}
+.video-modal-close{
+  position:absolute;top:12px;right:12px;z-index:2;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;
+  background:rgba(14,22,34,.75);color:#fff;border:1px solid rgba(255,255,255,.25);
+  border-radius:6px;padding:7px 11px;cursor:pointer;
+}
 
 /* hero visual */
 .hero-visual{
@@ -204,8 +221,12 @@ section{padding:64px 0;border-top:1px solid var(--line);}
 .mcard .spec span{color:var(--ink);font-weight:600;}
 
 /* results table */
-.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);}
-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.86rem;}
+.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:var(--card);}
+table{width:100%;min-width:520px;border-collapse:collapse;font-family:var(--mono);font-size:.86rem;}
+@media(max-width:600px){
+  table{font-size:.78rem;}
+  thead th,tbody td{padding:12px 14px;}
+}
 thead th{
   text-align:left;padding:16px 20px;background:#F0F2F5;color:var(--slate);
   font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem;border-bottom:1px solid var(--line);

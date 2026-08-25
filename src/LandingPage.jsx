@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import homePageImg from './Images/home_page.png'
 import historyPageImg from './Images/history_page.png'
 import historyPage2Img from './Images/history_page_2.png'
@@ -37,8 +37,28 @@ function Corners() {
   )
 }
 
+function VideoModal({ src, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div className="video-modal-overlay" onClick={onClose}>
+      <div className="video-modal" onClick={(e) => e.stopPropagation()}>
+        <button className="video-modal-close" onClick={onClose} aria-label="Close video">
+          Close ✕
+        </button>
+        <video src={src} controls autoPlay playsInline />
+      </div>
+    </div>
+  )
+}
+
 export default function LandingPage() {
   useRevealOnScroll()
+  const [demoOpen, setDemoOpen] = useState(false)
 
   return (
     <>
@@ -102,9 +122,9 @@ export default function LandingPage() {
               <a className="btn btn-primary" href={BACKEND_REPO} target="_blank" rel="noopener noreferrer">
                 Backend Code ↗
               </a>
-              <a className="btn btn-ghost" href={demoVideo} target="_blank" rel="noopener noreferrer">
-                Live Demo ↗
-              </a>
+              <button className="btn btn-ghost" onClick={() => setDemoOpen(true)}>
+                Live Demo ▶
+              </button>
             </div>
           </div>
 
@@ -591,6 +611,8 @@ export default function LandingPage() {
           <div className="fmeta">Ahsan Tayyab &nbsp;|&nbsp; Supervisor: Dr. Noureen Zafar</div>
         </div>
       </footer>
+
+      {demoOpen && <VideoModal src={demoVideo} onClose={() => setDemoOpen(false)} />}
     </>
   )
 }
